@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Squadkin Commerce AI — 8-Week Master Build Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0C1420; --ink-2:#131F30; --ink-3:#1B2A3D;
+    --paper:#F6F7F3; --card:#FFFFFF;
+    --emerald:#0F7355; --emerald-soft:#E4F1EB;
+    --amber:#B26A0F; --amber-soft:#FBEEDA;
+    --ai:#6C4BD8; --ai-soft:#EEEAFB; --ai-ink:#3A2B7A;
+    --gold:#B8860B; --gold-soft:#FBF1D6;
+    --line:#DDE1D8; --line-ink:rgba(255,255,255,.12);
+    --tx:#16202E; --tx-2:#54606E; --tx-3:#8A93A0; --red:#B23A2E;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--tx);font-family:'Inter',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.18}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--emerald);font-weight:500}
+  a{color:inherit}
+  .icn{width:1em;height:1em;display:inline-block;vertical-align:-.125em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* HERO */
+  .hero{background:var(--ink);color:#EAF0EC;padding:56px 0 60px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(650px 320px at 88% -12%,rgba(108,75,216,.34),transparent 60%),radial-gradient(500px 300px at 10% 120%,rgba(15,115,85,.28),transparent 60%);pointer-events:none}
+  .hero .wrap{position:relative}
+  .brandrow{display:flex;align-items:center;gap:12px;margin-bottom:30px}
+  .logo{width:40px;height:40px;border-radius:11px;background:var(--emerald);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px}
+  .brandrow b{font-family:'Space Grotesk';font-weight:600;font-size:16px}
+  .brandrow span{color:#8FA5A0;font-size:13px}
+  .hero h1{font-size:clamp(30px,4.6vw,48px);font-weight:700;color:#fff;max-width:19ch}
+  .hero h1 em{font-style:normal;color:#9C86F0}
+  .hero p.lede{margin-top:18px;max-width:64ch;color:#B9C6C1;font-size:17px}
+  .kpirow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-ink);border:1px solid var(--line-ink);border-radius:var(--radius);margin-top:34px;overflow:hidden}
+  .kpi{background:var(--ink-2);padding:18px 20px}
+  .kpi .n{font-family:'Space Grotesk';font-size:27px;font-weight:700;color:#fff}
+  .kpi .n small{font-size:15px;color:#9C86F0}
+  .kpi .l{font-size:12px;color:#94A6A1;margin-top:2px}
+
+  section{padding:52px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+  .sec-head h2{font-size:27px}
+  .sec-head .num{font-family:'JetBrains Mono';font-size:13px;color:var(--tx-3);font-weight:500}
+  .divider{height:1px;background:var(--line)}
+  .lead{max-width:74ch;color:var(--tx-2);font-size:15.5px;margin-bottom:8px}
+
+  /* LEGEND */
+  .legendbox{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+  .lg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .lg .t{font-family:'Space Grotesk';font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .lg .d{font-size:12.5px;color:var(--tx-2)}
+  .pill{font-family:'JetBrains Mono';font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:.04em}
+  .pill.ai{background:var(--ai-soft);color:var(--ai-ink)}
+  .pill.bet{background:var(--gold-soft);color:var(--gold)}
+  .pill.core{background:var(--emerald-soft);color:var(--emerald)}
+  .pill.code{background:#1B2A3D;color:#7FE3C0}
+
+  /* CALENDAR */
+  .cal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .wkcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;text-decoration:none;color:var(--tx);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease;position:relative}
+  .wkcard:hover{transform:translateY(-3px);border-color:var(--emerald);box-shadow:0 8px 22px rgba(12,20,32,.09)}
+  .wkcard .wk{font-family:'JetBrains Mono';font-size:11px;color:var(--emerald);letter-spacing:.1em;text-transform:uppercase}
+  .wkcard h4{font-size:16px;margin:8px 0 8px}
+  .wkcard p{font-size:12.5px;color:var(--tx-2);min-height:34px}
+  .wkcard .go{margin-top:10px;font-family:'JetBrains Mono';font-size:11px;color:var(--tx-3);display:flex;align-items:center;gap:5px}
+  .wkcard:hover .go{color:var(--emerald)}
+  .wkcard .tags{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+
+  /* WEEK SECTION */
+  .week{scroll-margin-top:20px;padding:44px 0}
+  .weekband{background:var(--ink);color:#fff;border-radius:var(--radius);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .weekband .l .wk{font-family:'JetBrains Mono';font-size:12px;color:#9C86F0;letter-spacing:.12em;text-transform:uppercase}
+  .weekband .l h3{font-size:23px;color:#fff;margin-top:4px}
+  .weekband .goal{max-width:46ch;color:#B9C6C1;font-size:13.5px;margin-top:6px}
+  .weekband .top{font-family:'Space Grotesk';font-size:34px;font-weight:700;color:var(--ink-3);background:#fff;width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .backtop{font-family:'JetBrains Mono';font-size:11px;color:var(--tx-3);text-decoration:none;display:inline-flex;gap:5px;align-items:center;margin-bottom:14px}
+  .backtop:hover{color:var(--emerald)}
+
+  /* FEATURE CARD */
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:14px}
+  .feat.ai{border-left:4px solid var(--ai);background:linear-gradient(180deg,#FBFAFF, #fff 60px)}
+  .feat.bet{border:1.5px solid var(--gold);background:linear-gradient(180deg,#FDFAF0,#fff 70px)}
+  .feat .fh{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .feat h4{font-size:17px}
+  .feat .simple{font-size:14.5px;color:var(--tx);margin-bottom:10px}
+  .feat .ex{background:var(--emerald-soft);border-radius:10px;padding:11px 14px;font-size:13.5px;color:#0B4A38;margin-bottom:4px}
+  .feat.ai .ex{background:var(--ai-soft);color:var(--ai-ink)}
+  .feat.bet .ex{background:var(--gold-soft);color:#7A5A08}
+  .feat .ex b{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px;opacity:.8}
+
+  /* CODE BOX */
+  .build{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .build .bh{background:#F0F2EC;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  .build .bh .lft{font-family:'JetBrains Mono';font-size:11.5px;color:var(--tx-2);display:flex;align-items:center;gap:7px}
+  .build .bh a{font-family:'JetBrains Mono';font-size:11px;color:var(--emerald);text-decoration:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--emerald);padding:3px 9px;border-radius:20px}
+  .build .bh a:hover{background:var(--emerald-soft)}
+  .badge-api{font-family:'JetBrains Mono';font-size:9.5px;font-weight:600;padding:2px 7px;border-radius:5px;letter-spacing:.03em}
+  .b-graphql{background:#E8E0F7;color:#5B3BA8}
+  .b-rest{background:#DCEBDA;color:#2C6E2C}
+  .b-front{background:#DBE8F5;color:#1E5FA8}
+  .b-meta{background:#E5EEF9;color:#1B4F8A}
+  pre{margin:0;background:var(--ink);color:#D6E2DC;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;padding:14px 16px;overflow-x:auto}
+  pre .c{color:#7C8B99}
+  pre .k{color:#7FE3C0}
+  pre .s{color:#E7C98B}
+  pre .lbl{color:#9C86F0;font-weight:500}
+
+  /* dashboard analytics */
+  .metgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .met{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .met .ic{width:36px;height:36px;border-radius:9px;background:var(--emerald-soft);color:var(--emerald);display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:10px}
+  .met h4{font-size:15px;margin-bottom:4px}
+  .met p{font-size:13px;color:var(--tx-2)}
+  .met .why{font-size:12px;color:var(--tx-3);margin-top:8px;font-style:italic}
+
+  /* checklist */
+  .checkcols{columns:2;column-gap:24px}
+  .chkgroup{break-inside:avoid;margin-bottom:16px}
+  .chkgroup h4{font-family:'JetBrains Mono';font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--emerald);margin-bottom:8px}
+  .chk{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;padding:3px 0;color:var(--tx)}
+  .chk .box{width:15px;height:15px;border:1.6px solid var(--emerald);border-radius:4px;flex-shrink:0;margin-top:3px}
+  .chk.ai .box{border-color:var(--ai)}
+  .chk.bet .box{border-color:var(--gold)}
+
+  .targets{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .target{background:var(--ink);color:#fff;border-radius:var(--radius);padding:20px}
+  .target .n{font-family:'Space Grotesk';font-size:24px;font-weight:700;color:#9C86F0}
+  .target .l{font-size:12.5px;color:#9DB0AB;margin-top:5px}
+
+  footer{background:var(--ink);color:#8FA5A0;padding:30px 0;text-align:center;font-size:13px;margin-top:6px}
+  footer b{color:#DCE6E1;font-family:'Space Grotesk'}
+
+  @media(max-width:860px){
+    .kpirow,.cal,.legendbox,.metgrid,.targets{grid-template-columns:repeat(2,1fr)}
+    .checkcols{columns:1}
+  }
+  @media(max-width:520px){.kpirow,.cal,.legendbox,.metgrid,.targets{grid-template-columns:1fr}}
+  @media print{.hero:before{display:none}.week,section{padding:26px 0;break-inside:avoid}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.6-4.2A8 8 0 1 1 9 19.5z"/><path d="M9 10c0 3 2 5 5 5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h2l2.4 12.5a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5a2.5 2 0 0 1 5 0c0 1.5-5 1-5 2.5a2.5 2 0 0 0 5 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6M18 20a6.5 6.5 0 0 0-3-5.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 17l-5.3 2.6 1.1-6L3.4 9.4l6-.8z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></symbol>
+</svg>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="logo"><svg class="icn" style="width:22px;height:22px"><use href="#i-wa"/></svg></div>
+      <div><b>Squadkin Commerce AI</b><br><span>WhatsApp + AI for Shopify · 8-week master build plan</span></div>
+    </div>
+    <div class="eyebrow">Every feature · every API · every example</div>
+    <h1 style="margin-top:12px">Build the app that makes <em>BusinessOnBot look old.</em></h1>
+    <p class="lede">This plan is written in simple words so anyone in the team can read it. Each feature has a plain description, a real example, and where it is technical, the exact API, a documentation link, and sample code with dummy input and output. AI features are marked in purple. Our billion-dollar bets are marked in gold.</p>
+    <div class="kpirow">
+      <div class="kpi"><div class="n">8<small> wks</small></div><div class="l">Full product, big team</div></div>
+      <div class="kpi"><div class="n">60+</div><div class="l">Features covered</div></div>
+      <div class="kpi"><div class="n">12</div><div class="l">AI features (purple)</div></div>
+      <div class="kpi"><div class="n">5</div><div class="l">Billion-dollar bets (gold)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW TO READ -->
+<section id="top">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">00</span><h2>How to read this plan</h2></div>
+    <p class="lead">Four things to know before you start. Click any week in the calendar below to jump straight to that week's work.</p>
+    <div class="legendbox">
+      <div class="lg"><div class="t"><span class="pill core">CORE</span> Normal feature</div><div class="d">A standard product feature. Has a simple description and an example.</div></div>
+      <div class="lg"><div class="t"><span class="pill ai">AI</span> AI feature</div><div class="d">Purple card. This is where we beat BusinessOnBot. Marked clearly.</div></div>
+      <div class="lg"><div class="t"><span class="pill bet">$1B BET</span> Big money feature</div><div class="d">Gold card. A feature that can make this a very big business.</div></div>
+      <div class="lg"><div class="t"><span class="pill code">CODE</span> Build box</div><div class="d">Shows the API, a doc link, and sample code with dummy input and output.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- CALENDAR -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>The 8-week calendar</h2><span class="num">— click a week to open it</span></div>
+    <div class="cal">
+      <a class="wkcard" href="#week-1"><div class="wk">Week 1</div><h4>Foundation &amp; setup</h4><p>App install, login, database, webhooks, onboarding wizard.</p><div class="tags"><span class="pill core">CORE</span><span class="pill code">CODE</span></div><div class="go">Open week <svg class="icn"><use href="#i-arrow"/></svg></div></a>
+      <a class="wkcard" href="#week-2"><div class="wk">Week 2</div><h4>WhatsApp &amp; catalog</h4><p>Connect number, send messages, templates, sync products.</p><div class="tags"><span class="pill core">CORE</span><span class="pill code">CODE</span></div><div class="go">Open week <svg class="icn"><use href="#i-arrow"/></svg></div></a>
+      <a class="wkcard" href="#week-3"><div class="wk">Week 3</div><h4>Store &amp; add to cart</h4><p>Add to cart, product search, on-site widget, checkout opt-in.</p><div class="tags"><span class="pill core">CORE</span><span class="pill code">CODE</span></div><div class="go">Open week <svg class="icn"><use href="#i-arrow"/></svg></div></a>
+      <a class="wkcard" href="#week-4"><div class="wk">Week 4</div><h4>Automation engine</h4><p>Cart recovery, order updates, COD, win-back, journeys.</p><div class="tags"><span class="pill core">CORE</span><span class="pill code">CODE</span></div><div class="go">Open week <svg class="icn"><use href="#i-arrow"/></svg></div></a>
+      <a class="wkcard" href="#week-5"><div class="wk">Week 5</div><h4>AI layer</h4><p>AI chatbot, AI sales, AI segments, AI reply help.</p><div class="tags"><span class="pill ai">AI</span><span class="pill code">CODE</span></div><div class="go">Open week <svg class="icn"><use href="#i-arrow"/></svg></div></a>
+      <a class="wkcard" href="#week-6"><div class="wk">Week 6</div><h4>Inbox &amp; channels</h4><p>Omnichannel inbox, broadcast, Instagram, click-to-WhatsApp.</p><div class="tags"><span class="pill core">CORE</span><span class="pill ai">AI</span></div><div class="go">Open week <svg class="icn"><use href="#i-arrow"/></svg></div></a>
+      <a class="wkcard" href="#week-7"><div class="wk">Week 7</div><h4>Dashboard &amp; billing</h4><p>Owner dashboard, analytics, Shopify billing, teams.</p><div class="tags"><span class="pill core">CORE</span><span class="pill code">CODE</span></div><div class="go">Open week <svg class="icn"><use href="#i-arrow"/></svg></div></a>
+      <a class="wkcard" href="#week-8"><div class="wk">Week 8</div><h4>$1B AI &amp; launch</h4><p>Billion-dollar AI bets, security, testing, App Store.</p><div class="tags"><span class="pill bet">$1B BET</span><span class="pill ai">AI</span></div><div class="go">Open week <svg class="icn"><use href="#i-arrow"/></svg></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WEEK 1 ===================== -->
+<div class="wrap"><div class="week" id="week-1">
+  <a class="backtop" href="#top"><svg class="icn"><use href="#i-arrow"/></svg> Back to calendar</a>
+  <div class="weekband">
+    <div class="l"><div class="wk">Week 1 · Foundation</div><h3>App install, login and setup</h3><div class="goal">Goal: a merchant can install our app, it opens inside Shopify admin, and we can safely receive events from their store.</div></div>
+    <div class="top">1</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Shopify app install &amp; login (OAuth)</h4></div>
+    <div class="simple">The merchant clicks "Install". Shopify asks them to allow our app. After they say yes, Shopify gives us a secret token. We use that token to read their orders, products and customers.</div>
+    <div class="ex"><b>Example</b>Riya owns "Riya Sarees". She installs our app. A screen says "This app wants to read your orders and products". She clicks Allow. Now our app can work for her store.</div>
+    <div class="build">
+      <div class="bh"><span class="lft"><span class="badge-api b-rest">OAuth</span> How we build it</span><a href="https://shopify.dev/docs/apps/build/authentication-authorization" target="_blank" rel="noopener"><svg class="icn"><use href="#i-doc"/></svg> Shopify auth docs</a></div>
+      <pre><span class="c"># Step 1: send merchant to Shopify to allow the app</span>
+GET https://{shop}.myshopify.com/admin/oauth/authorize
+    ?client_id=OUR_APP_KEY
+    &scope=read_orders,read_products,read_customers,write_discounts
+    &redirect_uri=https://app.squadkin.com/auth/callback
+
+<span class="c"># Step 2: Shopify sends back a "code". We swap it for a token.</span>
+POST https://{shop}.myshopify.com/admin/oauth/access_token
+<span class="lbl">INPUT</span>  { "client_id":"OUR_APP_KEY", "client_secret":"OUR_SECRET", "code":"abc123" }
+<span class="lbl">OUTPUT</span> { "access_token":"shpat_9f2c...", "scope":"read_orders,read_products,..." }</pre>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Embedded app inside Shopify (App Bridge + Polaris)</h4></div>
+    <div class="simple">Our app must open inside the Shopify admin, not in a new website. We use App Bridge to load it inside Shopify, and Polaris so it looks like Shopify. This helps us pass the "Built for Shopify" check.</div>
+    <div class="ex"><b>Example</b>Riya does not leave Shopify. She clicks "Squadkin" in her left menu and our app opens right there, looking like part of Shopify.</div>
+    <div class="build">
+      <div class="bh"><span class="lft"><span class="badge-api b-front">Frontend</span> Tools to use</span><a href="https://polaris.shopify.com" target="_blank" rel="noopener"><svg class="icn"><use href="#i-doc"/></svg> Polaris docs</a></div>
+      <pre><span class="c">// App Bridge loads our app inside Shopify admin</span>
+import createApp from "@shopify/app-bridge";
+const app = createApp({ apiKey: "OUR_APP_KEY", host: HOST });
+<span class="c">// UI is built with Polaris React components (Card, Button, Page)</span></pre>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><span class="pill code">CODE</span><h4>Webhooks with safety check (HMAC)</h4></div>
+    <div class="simple">A webhook is a message Shopify sends us when something happens, like a new order. We must check every webhook is really from Shopify using a secret signature. If the signature is wrong, we throw it away.</div>
+    <div class="ex"><b>Example</b>A customer places an order in Riya's store. Shopify instantly tells our app "new order". We check the signature, see it is real, and start our order-update flow.</div>
+    <div class="build">
+      <div class="bh"><span class="lft"><span class="badge-api b-rest">Webhook</span> Verify the signature</span><a href="https://shopify.dev/docs/apps/build/webhooks" target="_blank" rel="noopener"><svg class="icn"><use href="#i-doc"/></svg> Webhook docs</a></div>
+      <pre>import crypto from "crypto";
+function verify(rawBody, hmacHeader) {
+  const digest = crypto.createHmac("sha256", SHOPIFY_SECRET)
+    .update(rawBody, "utf8").digest("base64");
+  return digest === hmacHeader; <span class="c">// true = real, false = reject</span>
+}
+<span class="lbl">INPUT</span>  header: X-Shopify-Hmac-Sha256: "aB3d...=="  + raw JSON body
+<span class="lbl">OUTPUT</span> true  <span class="c">// safe to process this order</span></pre>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>GDPR privacy webhooks (must have)</h4></div>
+    <div class="simple">Shopify forces every app to handle three privacy webhooks: give me customer data, delete customer data, delete shop data. Without these, Shopify will reject our app. We just wire them up correctly.</div>
+    <div class="ex"><b>Example</b>A shopper asks Riya to delete their data. Shopify sends us a "customers/redact" webhook. Our app deletes that shopper's phone number and chats.</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Self-serve onboarding wizard</h4></div>
+    <div class="simple">A step-by-step screen that guides the merchant: connect WhatsApp, sync products, turn on cart recovery. No phone call needed. This is our biggest win over BusinessOnBot, which needs a human to set up.</div>
+    <div class="ex"><b>Example</b>Riya sees a checklist: "1. Connect WhatsApp ✓  2. Sync products ✓  3. Turn on cart recovery ⬜". She finishes in 12 minutes with no help.</div>
+  </div>
+</div></div>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ===================== WEEK 2 ===================== -->
+<div class="wrap"><div class="week" id="week-2">
+  <a class="backtop" href="#top"><svg class="icn"><use href="#i-arrow"/></svg> Back to calendar</a>
+  <div class="weekband">
+    <div class="l"><div class="wk">Week 2 · WhatsApp core</div><h3>Connect WhatsApp and sync products</h3><div class="goal">Goal: merchant connects their WhatsApp number, we can send and receive messages, and their products show inside WhatsApp.</div></div>
+    <div class="top">2</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>WhatsApp Embedded Signup</h4></div>
+    <div class="simple">A Meta pop-up that lets the merchant connect their WhatsApp number in a few clicks, without a Meta developer account. This is how they go live fast.</div>
+    <div class="ex"><b>Example</b>Riya clicks "Connect WhatsApp". A Facebook pop-up opens, she logs in, picks her business number, and in 3 minutes her WhatsApp is connected.</div>
+    <div class="build">
+      <div class="bh"><span class="lft"><span class="badge-api b-meta">Meta</span> Embedded Signup</span><a href="https://developers.facebook.com/docs/whatsapp/embedded-signup" target="_blank" rel="noopener"><svg class="icn"><use href="#i-doc"/></svg> Embedded Signup docs</a></div>
+      <pre><span class="c">// Meta returns a code, we exchange it for the WhatsApp account details</span>
+<span class="lbl">OUTPUT</span> { "waba_id":"102290...", "phone_number_id":"106540...",
+         "access_token":"EAAG...long-lived" }</pre>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><span class="pill code">CODE</span><h4>Send a WhatsApp message (Cloud API)</h4></div>
+    <div class="simple">All messages go through one Meta endpoint. Outside a 24-hour window we must use an approved template. Inside 24 hours (after the customer replies) we can send free text.</div>
+    <div class="ex"><b>Example</b>Our app sends Riya's customer: "Hi Anil, your order #1234 is packed and will ship today." Anil gets it on WhatsApp instantly.</div>
+    <div class="build">
+      <div class="bh"><span class="lft"><span class="badge-api b-meta">Meta · Cloud API</span> Send message</span><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages/" target="_blank" rel="noopener"><svg class="icn"><use href="#i-doc"/></svg> Send message docs</a></div>
+      <pre>POST https://graph.facebook.com/v23.0/{PHONE_NUMBER_ID}/messages
+Header: Authorization: Bearer {ACCESS_TOKEN}
+<span class="lbl">INPUT</span>
+{ "messaging_product":"whatsapp", "to":"9198XXXXXX21",
+  "type":"template",
+  "template":{ "name":"order_shipped", "language":{"code":"en"},
+    "components":[{ "type":"body",
+      "parameters":[{"type":"text","text":"Anil"},{"type":"text","text":"1234"}] }] } }
+<span class="lbl">OUTPUT</span>
+{ "messages":[{ "id":"wamid.HBgL...", "message_status":"accepted" }] }</pre>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Template manager</h4></div>
+    <div class="simple">Meta must approve message templates before we send them. We build a screen where merchants pick a template, we submit it to Meta, and we show its status (pending, approved, rejected). We also ship a ready library so approval is fast.</div>
+    <div class="ex"><b>Example</b>Riya picks "Order shipped" from our template library. We submit it to Meta. Two hours later it shows "Approved" and she can use it.</div>
+    <div class="build">
+      <div class="bh"><span class="lft"><span class="badge-api b-meta">Meta</span> Create a template</span><a href="https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates" target="_blank" rel="noopener"><svg class="icn"><use href="#i-doc"/></svg> Template docs</a></div>
+      <pre>POST https://graph.facebook.com/v23.0/{WABA_ID}/message_templates
+<span class="lbl">INPUT</span>  { "name":"order_shipped","category":"UTILITY","language":"en",
+         "components":[{"type":"BODY","text":"Hi {{1}}, order {{2}} shipped."}] }
+<span class="lbl">OUTPUT</span> { "id":"5679...", "status":"PENDING" }</pre>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Catalog sync (products to WhatsApp)</h4></div>
+    <div class="simple">We copy the merchant's Shopify products into a Meta catalog. Then customers can see and buy products right inside a WhatsApp chat. We keep it in sync when products change.</div>
+    <div class="ex"><b>Example</b>Riya adds a new saree in Shopify. Within a minute it appears in her WhatsApp catalog, and customers can view it in chat.</div>
+    <div class="build">
+      <div class="bh"><span class="lft"><span class="badge-api b-graphql">Admin GraphQL</span> Read products to sync</span><a href="https://shopify.dev/docs/api/admin-graphql" target="_blank" rel="noopener"><svg class="icn"><use href="#i-doc"/></svg> Admin GraphQL docs</a></div>
+      <pre>query {
+  products(first: 50) {
+    edges { node { id title
+      variants(first: 10){ edges { node { id price sku
+        image { url } } } } } }
+  }
+}
+<span class="c"># Then push each product into the Meta catalog via the Catalog API.</span></pre>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Receive messages &amp; status (webhooks)</h4></div>
+    <div class="simple">Meta sends us a webhook when a customer replies, and when our message is delivered or read. We store these so the inbox and reports stay correct.</div>
+    <div class="ex"><b>Example</b>Anil replies "Thanks!" on WhatsApp. Meta tells our app. The reply shows up in Riya's inbox, and we mark the earlier message as "read".</div>
+  </div>
+</div></div>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ===================== WEEK 3 ===================== -->
+<div class="wrap"><div class="week" id="week-3">
+  <a class="backtop" href="#top"><svg class="icn"><use href="#i-arrow"/></svg> Back to calendar</a>
+  <div class="weekband">
+    <div class="l"><div class="wk">Week 3 · Store &amp; commerce</div><h3>Add to cart, search and on-site widget</h3><div class="goal">Goal: customers can find products and add to cart from chat or a widget, and buy without friction.</div></div>
+    <div class="top">3</div>
+  </div>
+
+  <!-- ADD TO CART DEEP DIVE -->
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><span class="pill code">CODE</span><h4>Add to Cart — full guide (you asked for this)</h4></div>
+    <div class="simple">There are two ways to add a product to cart, and we pick based on where the customer is. <b>Way 1 (on the store theme):</b> use the Shopify Ajax Cart API — simple, no login, works on the storefront. <b>Way 2 (from chat / our own page / headless):</b> use the Storefront GraphQL cart — we create a cart and get a checkout link to send on WhatsApp.</div>
+    <div class="ex"><b>Example</b>Anil is chatting on WhatsApp. He taps "Add saree to cart". We build a cart with GraphQL, get a checkout link, and send it: "Your cart is ready 👉 [checkout link]". He pays in 2 taps.</div>
+
+    <div class="build">
+      <div class="bh"><span class="lft"><span class="badge-api b-front">Way 1 · Ajax Cart</span> On the store theme</span><a href="https://shopify.dev/docs/api/ajax/reference/cart" target="_blank" rel="noopener"><svg class="icn"><use href="#i-doc"/></svg> Ajax Cart docs</a></div>
+      <pre><span class="c">// Runs in the browser on the merchant's theme. No token needed.</span>
+fetch(window.Shopify.routes.root + 'cart/add.js', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ items: [{ id: 794864229, quantity: 1 }] })
+}).then(r => r.json()).then(cart => console.log(cart));
+<span class="lbl">INPUT</span>  { "items":[{ "id": 794864229, "quantity": 1 }] }   <span class="c">// id = variant id</span>
+<span class="lbl">OUTPUT</span> { "items":[{ "id":794864229, "title":"Silk Saree - Red", "quantity":1,
+           "price":249900 }], "item_count":1 }</pre>
+    </div>
+
+    <div class="build">
+      <div class="bh"><span class="lft"><span class="badge-api b-graphql">Way 2 · Storefront GraphQL</span> From chat / headless</span><a href="https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/cart/manage" target="_blank" rel="noopener"><svg class="icn"><use href="#i-doc"/></svg> Storefront cart docs</a></div>
+      <pre><span class="c"># Create a cart and get a checkout link to send on WhatsApp</span>
+mutation {
+  cartCreate(input:{ lines:[{ quantity:1,
+    merchandiseId:"gid://shopify/ProductVariant/794864229" }] }) {
+    cart { id checkoutUrl }
+    userErrors { field message }
+  }
+}
+<span class="lbl">OUTPUT</span>
+{ "cart": { "id":"gid://shopify/Cart/abc123",
+            "checkoutUrl":"https://riya-sarees.com/cart/c/abc123" } }
+
+<span class="c"># To add more later, use cartLinesAdd with the cart id</span>
+mutation { cartLinesAdd(cartId:"gid://shopify/Cart/abc123",
+  lines:[{ quantity:1, merchandiseId:"gid://shopify/ProductVariant/999" }]) {
+    cart { id lines(first:10){ edges{ node{ id quantity } } } } } }</pre>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><span class="pill code">CODE</span><h4>Product search &amp; predictive search</h4></div>
+    <div class="simple">When a customer types "red saree" in chat or in the widget, we must find matching products fast. Shopify's Storefront API has a search query and a predictive search query (results as you type). We use these to power chat product search.</div>
+    <div class="ex"><b>Example</b>Anil types "red silk under 3000" in WhatsApp. Our app searches and replies with 3 matching sarees and their prices, with an "Add to cart" button on each.</div>
+    <div class="build">
+      <div class="bh"><span class="lft"><span class="badge-api b-graphql">Storefront GraphQL</span> Predictive search</span><a href="https://shopify.dev/docs/api/storefront" target="_blank" rel="noopener"><svg class="icn"><use href="#i-doc"/></svg> Storefront API docs</a></div>
+      <pre>query {
+  predictiveSearch(query: "red saree", limits: { products: 5 }) {
+    products { id title
+      variants(first:1){ edges{ node{ id price{ amount currencyCode } } } }
+      featuredImage { url } }
+  }
+}
+<span class="lbl">OUTPUT</span>
+{ "predictiveSearch": { "products": [
+   { "title":"Silk Saree - Red", "variants":{"edges":[{"node":
+     {"id":"gid://.../794864229","price":{"amount":"2499.00"}}}]} } ] } }</pre>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>On-site WhatsApp widget (theme app embed)</h4></div>
+    <div class="simple">A floating WhatsApp button on the store. When clicked, it opens a chat with the store and captures the customer's opt-in. We add it using a Shopify theme app embed, so no code editing by the merchant.</div>
+    <div class="ex"><b>Example</b>A visitor on Riya's store sees a green WhatsApp button at the bottom right. They tap it, say "Is this in stock?", and now they are a lead in our inbox.</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Checkout opt-in (Checkout UI extension)</h4></div>
+    <div class="simple">At checkout, we show a small tick box: "Get order updates on WhatsApp". If the customer ticks it, we can legally message them. This grows the opt-in list the honest way.</div>
+    <div class="ex"><b>Example</b>Anil checks out and ticks "WhatsApp updates". Now Riya can send him shipping updates and, later, offers.</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Loyalty / repeat-buyer widget</h4></div>
+    <div class="simple">A simple points or reward widget tied to WhatsApp. Repeat buyers get points and reminders on WhatsApp. This lifts repeat orders.</div>
+    <div class="ex"><b>Example</b>Anil buys again and gets "You earned 50 points! 100 points = ₹200 off." on WhatsApp. He comes back to spend them.</div>
+  </div>
+</div></div>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ===================== WEEK 4 ===================== -->
+<div class="wrap"><div class="week" id="week-4">
+  <a class="backtop" href="#top"><svg class="icn"><use href="#i-arrow"/></svg> Back to calendar</a>
+  <div class="weekband">
+    <div class="l"><div class="wk">Week 4 · Automation</div><h3>Messages that send themselves</h3><div class="goal">Goal: the app sends the right message at the right time on its own — this is where the merchant makes money.</div></div>
+    <div class="top">4</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><span class="pill code">CODE</span><h4>Abandoned cart recovery</h4></div>
+    <div class="simple">When a customer adds to cart but does not pay, we wait a short time, then send a friendly WhatsApp reminder with the product and a checkout link. This is the number one money maker.</div>
+    <div class="ex"><b>Example</b>Anil leaves a ₹2,499 saree in cart. After 30 minutes he gets: "Still thinking about the Red Silk Saree? Here is your cart 👉 [link]". He buys. Riya just recovered a lost sale.</div>
+    <div class="build">
+      <div class="bh"><span class="lft"><span class="badge-api b-rest">Flow</span> How the flow runs</span><a href="https://shopify.dev/docs/api/webhooks?reference=toml" target="_blank" rel="noopener"><svg class="icn"><use href="#i-doc"/></svg> Webhook topics</a></div>
+      <pre><span class="c"># 1. Shopify webhook "checkouts/create" comes in (cart started)</span>
+<span class="c"># 2. We wait 30 min. If no "orders/create" for that email/phone...</span>
+<span class="c"># 3. We build a checkout link + send the WhatsApp template</span>
+<span class="lbl">TRIGGER</span> checkouts/create  →  wait 30m  →  no order?  →  send "cart_reminder"
+<span class="lbl">SEND</span>    template "cart_reminder" with product name + checkout link</pre>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Order &amp; shipping updates</h4></div>
+    <div class="simple">We auto-send order confirmed, packed, shipped, out for delivery, and delivered messages on WhatsApp. This cuts "where is my order?" questions a lot.</div>
+    <div class="ex"><b>Example</b>Anil gets: "Order confirmed ✓", then "Shipped 🚚 Track here", then "Delivered ✓". He never has to ask Riya's team.</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>COD confirmation (stop fake orders)</h4></div>
+    <div class="simple">For cash-on-delivery orders, we send a WhatsApp asking "Confirm your order? Yes / No". If they do not confirm, the merchant can hold the order. This reduces returns and fake orders (RTO).</div>
+    <div class="ex"><b>Example</b>A COD order comes in. We message: "Please confirm your COD order #1250. Reply YES to ship." Only confirmed orders get shipped, so Riya loses less money on returns.</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Win-back for old customers</h4></div>
+    <div class="simple">If a customer has not bought for a set number of days, we send them a comeback offer. Bringing an old customer back is cheaper than finding a new one.</div>
+    <div class="ex"><b>Example</b>Anil has not bought in 60 days. He gets: "We miss you! Here is 15% off your next order 👉 [code]". He returns.</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Visual journey / drip builder</h4></div>
+    <div class="simple">A drag-and-drop screen where the merchant builds a series of messages with waits and simple "if/else" branches. No code. This is much better than BusinessOnBot's simple flows.</div>
+    <div class="ex"><b>Example</b>Riya builds: "Day 0 welcome → wait 2 days → if no order, send 10% off → wait 3 days → send review request." All by dragging boxes.</div>
+  </div>
+</div></div>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ===================== WEEK 5 (AI) ===================== -->
+<div class="wrap"><div class="week" id="week-5">
+  <a class="backtop" href="#top"><svg class="icn"><use href="#i-arrow"/></svg> Back to calendar</a>
+  <div class="weekband">
+    <div class="l"><div class="wk">Week 5 · AI layer</div><h3>The brain that beats BusinessOnBot</h3><div class="goal">Goal: an AI that knows the store's products and rules, answers customers, sells, and helps agents. All AI features are marked in purple.</div></div>
+    <div class="top">5</div>
+  </div>
+
+  <div class="feat ai">
+    <div class="fh"><span class="pill ai">AI</span><span class="pill code">CODE</span><h4>AI chatbot trained on the store (RAG)</h4></div>
+    <div class="simple">Most bots give dumb answers. Ours reads the store's own products, prices, stock, and policies (return, shipping) and answers correctly. This is called RAG: we fetch the right store facts, then let the AI write the reply. Note: Meta allows sales and support bots; general chit-chat bots are not allowed, so we keep it task-focused.</div>
+    <div class="ex"><b>Example</b>Anil asks "Do you have this in blue and what is your return policy?" The AI checks the catalog, sees blue is in stock, reads the 7-day return rule, and replies correctly in one message.</div>
+    <div class="build">
+      <div class="bh"><span class="lft"><span class="badge-api b-meta">LLM + store data</span> How RAG works</span><a href="https://docs.claude.com/en/docs/build-with-claude/overview" target="_blank" rel="noopener"><svg class="icn"><use href="#i-doc"/></svg> Build-with-Claude docs</a></div>
+      <pre><span class="c"># 1. Find the store facts that match the question</span>
+facts = search_store(question)  <span class="c"># products, stock, return policy</span>
+<span class="c"># 2. Give the AI those facts + the question, ask for a reply</span>
+<span class="lbl">INPUT to AI</span>
+  system: "You are Riya Sarees' sales assistant. Only use the facts below."
+  facts:  "Red Silk Saree: in stock (blue, red). Return: 7 days."
+  user:   "Do you have blue? Return policy?"
+<span class="lbl">OUTPUT</span>
+  "Yes, the Red Silk Saree also comes in blue and it's in stock.
+   You can return it within 7 days. Want me to add it to your cart?"</pre>
+    </div>
+  </div>
+
+  <div class="feat ai">
+    <div class="fh"><span class="pill ai">AI</span><h4>AI assisted selling</h4></div>
+    <div class="simple">During a chat, the AI suggests the right product, a matching add-on, and can build the cart. It turns a support chat into a sale.</div>
+    <div class="ex"><b>Example</b>Anil asks about a saree. The AI adds "This pairs well with these matching earrings (₹499)" and builds a cart with both. Bigger order for Riya.</div>
+  </div>
+
+  <div class="feat ai">
+    <div class="fh"><span class="pill ai">AI</span><h4>AI customer segments</h4></div>
+    <div class="simple">The AI groups customers by behaviour: big spenders, one-time buyers, discount lovers, about-to-leave. The merchant then sends the right message to each group.</div>
+    <div class="ex"><b>Example</b>The AI makes a "VIP" group of Riya's top 50 buyers. She sends them early access to a new collection. They buy first.</div>
+  </div>
+
+  <div class="feat ai">
+    <div class="fh"><span class="pill ai">AI</span><h4>AI reply help for agents</h4></div>
+    <div class="simple">When a human agent takes over, the AI drafts a suggested reply. The agent edits and sends. Faster replies, happier customers.</div>
+    <div class="ex"><b>Example</b>An agent opens a tricky chat. The AI shows a ready reply. The agent tweaks one line and sends it in 5 seconds.</div>
+  </div>
+
+  <div class="feat ai">
+    <div class="fh"><span class="pill ai">AI</span><h4>AI auto-translate (both ways)</h4></div>
+    <div class="simple">The customer writes in Hindi, the agent sees English, replies in English, and the customer gets Hindi. Works for many languages. Great for India and global stores.</div>
+    <div class="ex"><b>Example</b>A Tamil customer writes in Tamil. Riya's agent, who only knows Hindi, still helps them because the app translates both ways.</div>
+  </div>
+</div></div>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ===================== WEEK 6 ===================== -->
+<div class="wrap"><div class="week" id="week-6">
+  <a class="backtop" href="#top"><svg class="icn"><use href="#i-arrow"/></svg> Back to calendar</a>
+  <div class="weekband">
+    <div class="l"><div class="wk">Week 6 · Inbox &amp; channels</div><h3>One inbox for everything</h3><div class="goal">Goal: WhatsApp, Instagram and web chat all land in one inbox, plus broadcasts and ads.</div></div>
+    <div class="top">6</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Omnichannel inbox</h4></div>
+    <div class="simple">All chats from WhatsApp, Instagram and the website show in one screen. The team assigns, replies, and closes chats from here.</div>
+    <div class="ex"><b>Example</b>Riya's two agents work from one inbox. WhatsApp, Instagram DMs and website chats all sit together, so nothing is missed.</div>
+  </div>
+
+  <div class="feat ai">
+    <div class="fh"><span class="pill ai">AI</span><h4>AI-first inbox with human handover</h4></div>
+    <div class="simple">The AI answers first. If it cannot solve the issue, it passes the chat to a human with a short summary of what happened. Most chats never need a human.</div>
+    <div class="ex"><b>Example</b>90 out of 100 chats are solved by the AI. The other 10 go to an agent with a one-line summary, so the agent is instantly up to speed.</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Broadcast with scheduler</h4></div>
+    <div class="simple">Send one message to a whole group at a chosen time. We send safely in the background so the WhatsApp number stays healthy.</div>
+    <div class="ex"><b>Example</b>Riya schedules a Diwali sale message to 5,000 opted-in customers for 10 AM. The app sends them in batches without getting the number blocked.</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Instagram comment &amp; DM automation</h4></div>
+    <div class="simple">When someone comments a keyword on an Instagram post, we auto-reply and send a DM. All Instagram DMs come into the same inbox.</div>
+    <div class="ex"><b>Example</b>Riya posts a new saree and says "comment PRICE". People comment PRICE, and the app auto-DMs them the price and a buy link.</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Click-to-WhatsApp ads capture</h4></div>
+    <div class="simple">Meta ads that open a WhatsApp chat. Every person who clicks becomes a lead in our inbox, and we can start an auto-flow.</div>
+    <div class="ex"><b>Example</b>Riya runs an Instagram ad "Chat with us". A shopper taps it, lands in WhatsApp, and our app greets them and shows the catalog.</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Canned replies</h4></div>
+    <div class="simple">Saved answers for common questions. Agents send them in one click.</div>
+    <div class="ex"><b>Example</b>For "What is your return policy?", the agent clicks a saved reply instead of typing it every time.</div>
+  </div>
+</div></div>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ===================== WEEK 7 (DASHBOARD) ===================== -->
+<div class="wrap"><div class="week" id="week-7">
+  <a class="backtop" href="#top"><svg class="icn"><use href="#i-arrow"/></svg> Back to calendar</a>
+  <div class="weekband">
+    <div class="l"><div class="wk">Week 7 · Dashboard &amp; billing</div><h3>Show the money, charge fairly</h3><div class="goal">Goal: the store owner sees clear numbers, we bill through Shopify, and teams can work with roles.</div></div>
+    <div class="top">7</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Store owner dashboard &amp; analytics</h4></div>
+    <div class="simple">This is the first screen the owner sees. It must answer one question fast: "Is this app making me money?" Below are the exact numbers we will show, and why the owner needs each one. AI-powered numbers are marked.</div>
+
+    <div class="metgrid" style="margin-top:12px">
+      <div class="met"><div class="ic"><svg class="icn" style="width:19px;height:19px"><use href="#i-money"/></svg></div><h4>Revenue recovered</h4><p>Money made from cart recovery, win-back and broadcasts.</p><div class="why">Why: proves the app pays for itself.</div></div>
+      <div class="met"><div class="ic"><svg class="icn" style="width:19px;height:19px"><use href="#i-chart"/></svg></div><h4>Return on spend (ROI)</h4><p>Revenue from the app ÷ WhatsApp cost spent.</p><div class="why">Why: owner sees profit, not just sends.</div></div>
+      <div class="met"><div class="ic"><svg class="icn" style="width:19px;height:19px"><use href="#i-cart"/></svg></div><h4>Cart recovery rate</h4><p>% of abandoned carts that turned into orders.</p><div class="why">Why: shows the biggest money feature is working.</div></div>
+      <div class="met"><div class="ic"><svg class="icn" style="width:19px;height:19px"><use href="#i-robot"/></svg></div><h4>AI resolution rate <span class="pill ai" style="margin-left:4px">AI</span></h4><p>% of chats solved by AI with no human.</p><div class="why">Why: shows saved support cost.</div></div>
+      <div class="met"><div class="ic"><svg class="icn" style="width:19px;height:19px"><use href="#i-users"/></svg></div><h4>Opt-in list growth</h4><p>How many customers we can legally message, and the trend.</p><div class="why">Why: the list is the long-term asset.</div></div>
+      <div class="met"><div class="ic"><svg class="icn" style="width:19px;height:19px"><use href="#i-search"/></svg></div><h4>Message funnel</h4><p>Sent → delivered → read → clicked → bought.</p><div class="why">Why: shows where customers drop off.</div></div>
+      <div class="met"><div class="ic"><svg class="icn" style="width:19px;height:19px"><use href="#i-star"/></svg></div><h4>Best-selling in chat</h4><p>Which products sell most through WhatsApp.</p><div class="why">Why: tells the owner what to promote.</div></div>
+      <div class="met"><div class="ic"><svg class="icn" style="width:19px;height:19px"><use href="#i-clock"/></svg></div><h4>Best time to send <span class="pill ai" style="margin-left:4px">AI</span></h4><p>AI finds the hour each customer group replies most.</p><div class="why">Why: more opens, more sales.</div></div>
+      <div class="met"><div class="ic"><svg class="icn" style="width:19px;height:19px"><use href="#i-shield"/></svg></div><h4>Number health &amp; wallet</h4><p>WhatsApp quality rating and remaining balance.</p><div class="why">Why: warns before sending stops.</div></div>
+    </div>
+    <div class="ex" style="margin-top:12px"><b>Example</b>Riya opens the app and sees: "This month: ₹4,82,300 recovered · 9.4x return on spend · AI solved 91% of chats." She instantly knows the app is worth it.</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><span class="pill code">CODE</span><h4>Shopify billing + usage wallet</h4></div>
+    <div class="simple">We charge the small monthly fee through Shopify, so it sits on the merchant's Shopify bill (more trust). WhatsApp usage is paid from a prepaid wallet that auto-recharges, and we show a clear cost calculator. No surprise bills like BusinessOnBot.</div>
+    <div class="ex"><b>Example</b>Riya sees "Plan ₹399/month + wallet ₹5,000. Each WhatsApp message ≈ ₹0.80. Auto-recharge when below ₹500." Everything is clear.</div>
+    <div class="build">
+      <div class="bh"><span class="lft"><span class="badge-api b-graphql">Admin GraphQL</span> Create the subscription</span><a href="https://shopify.dev/docs/apps/launch/billing" target="_blank" rel="noopener"><svg class="icn"><use href="#i-doc"/></svg> Billing docs</a></div>
+      <pre>mutation {
+  appSubscriptionCreate(name:"Squadkin Growth",
+    returnUrl:"https://app.squadkin.com/billing/ok",
+    lineItems:[{ plan:{ appRecurringPricingDetails:{
+      price:{ amount:399, currencyCode: INR }, interval: EVERY_30_DAYS } } }]) {
+    confirmationUrl
+    appSubscription { id status }
+  }
+}
+<span class="lbl">OUTPUT</span> { "confirmationUrl":"https://.../confirm", "appSubscription":{"status":"PENDING"} }</pre>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Teams, roles &amp; support SLA</h4></div>
+    <div class="simple">Add many agents, give them roles (admin, agent), auto-assign chats, and track reply-time promises (SLA) and customer happiness (CSAT). This matches BusinessOnBot's enterprise part.</div>
+    <div class="ex"><b>Example</b>Riya adds 3 agents. Chats auto-split between them. She sees "average reply time 4 min, CSAT 4.7/5."</div>
+  </div>
+</div></div>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ===================== WEEK 8 (BILLION DOLLAR) ===================== -->
+<div class="wrap"><div class="week" id="week-8">
+  <a class="backtop" href="#top"><svg class="icn"><use href="#i-arrow"/></svg> Back to calendar</a>
+  <div class="weekband" style="background:linear-gradient(120deg,#1A1305,#0C1420)">
+    <div class="l"><div class="wk" style="color:#E7C35B">Week 8 · Billion-dollar bets + launch</div><h3>The features that make this huge</h3><div class="goal">Goal: ship our special AI bets (gold), lock security and performance, and submit to the Shopify App Store.</div></div>
+    <div class="top" style="color:#8A6D12">8</div>
+  </div>
+
+  <p class="lead">These five AI bets are what can take this from a normal app to a very big business. Each one has a plain description, a demo of what the user sees, and an example. They start in earlier weeks and finish here.</p>
+
+  <div class="feat bet">
+    <div class="fh"><span class="pill bet">$1B BET</span><span class="pill ai">AI</span><h4>1. AI Growth Autopilot</h4></div>
+    <div class="simple">The app runs marketing by itself. Every day the AI looks at the store, decides who to message, what to say, and when, and does it — like a full marketing team working 24/7. The owner just approves or lets it run.</div>
+    <div class="ex"><b>Demo</b>Dashboard shows: "Autopilot today → sent 3 win-back offers to sleeping VIPs, recovered 12 carts, launched a restock alert. Made ₹38,400. Approve tomorrow's plan?"</div>
+    <div class="ex"><b>Example</b>Riya turns on Autopilot and stops planning campaigns. The app quietly makes her ₹1–2 lakh extra a month on its own.</div>
+  </div>
+
+  <div class="feat bet">
+    <div class="fh"><span class="pill bet">$1B BET</span><span class="pill ai">AI</span><h4>2. Predictive customer value (who will buy next)</h4></div>
+    <div class="simple">The AI predicts, for each customer, how likely they are to buy again and how much they are worth over time. The store spends effort on the right people and stops wasting messages.</div>
+    <div class="ex"><b>Demo</b>Customer profile shows: "Anil · likely to buy in 6 days · lifetime value ₹42,000 · risk of leaving: low." A "best next message" is suggested.</div>
+    <div class="ex"><b>Example</b>Riya focuses her Diwali budget only on the 800 customers most likely to buy big. Same spend, double the sales.</div>
+  </div>
+
+  <div class="feat bet">
+    <div class="fh"><span class="pill bet">$1B BET</span><span class="pill ai">AI</span><h4>3. Full AI Sales Agent (chat to checkout)</h4></div>
+    <div class="simple">Not just a bot that answers — a real salesperson in chat that greets, understands the need, recommends, handles doubts, builds the cart, applies a discount, and closes the sale. Works day and night in any language.</div>
+    <div class="ex"><b>Demo</b>Chat: Customer "need a gift for my wife under 5k" → AI shows 3 options → "add the red one" → AI builds cart, adds free gift wrap, sends pay link → order done. All with no human.</div>
+    <div class="ex"><b>Example</b>At 2 AM a customer chats. The AI sells a ₹4,200 saree and closes it. Riya wakes up to a new order she did nothing for.</div>
+  </div>
+
+  <div class="feat bet">
+    <div class="fh"><span class="pill bet">$1B BET</span><span class="pill ai">AI</span><h4>4. Generative campaigns (AI makes the whole campaign)</h4></div>
+    <div class="simple">The owner types one line. The AI writes the message, picks the image, chooses the audience, sets the send time, and predicts the result. One click to launch.</div>
+    <div class="ex"><b>Demo</b>Owner types "Diwali sale, 20% off sarees". AI returns a ready campaign: text + image + audience (VIP + cart abandoners) + best time + "expected ₹1.4L sales". Owner clicks Launch.</div>
+    <div class="ex"><b>Example</b>Riya makes a full festival campaign in 30 seconds instead of hiring an agency.</div>
+  </div>
+
+  <div class="feat bet">
+    <div class="fh"><span class="pill bet">$1B BET</span><span class="pill ai">AI</span><h4>5. AI Voice &amp; image support</h4></div>
+    <div class="simple">Customers can send a voice note or a photo. The AI understands both. "Is this the dress in the photo?" or a voice message in any language — the AI reads it and replies. This is far ahead of BusinessOnBot.</div>
+    <div class="ex"><b>Demo</b>Customer sends a photo of a saree from Instagram: "do you have this?" The AI matches it to a product and replies "Yes! Here it is, ₹2,499. Add to cart?"</div>
+    <div class="ex"><b>Example</b>An older customer who finds typing hard just sends a voice note. The AI understands and helps. More customers, fewer drop-offs.</div>
+  </div>
+
+  <div class="feat">
+    <div class="fh"><span class="pill core">CORE</span><h4>Security, performance &amp; App Store submission</h4></div>
+    <div class="simple">Final week also locks the boring-but-critical parts: check all logins and webhooks are safe, encrypt data, make the app fast (Built for Shopify needs good speed), test everything, and submit to the Shopify App Store with 3 beta stores live.</div>
+    <div class="ex"><b>Example</b>The team runs the Built-for-Shopify checklist, fixes speed issues, onboards 3 real stores, and hits "Submit for review".</div>
+  </div>
+</div></div>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- CHECKLIST -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>Full feature checklist</h2><span class="num">— purple = AI · gold = billion-dollar bet</span></div>
+    <div class="checkcols">
+      <div class="chkgroup"><h4>Foundation</h4>
+        <div class="chk"><span class="box"></span>Shopify OAuth &amp; token storage</div>
+        <div class="chk"><span class="box"></span>Embedded app (App Bridge + Polaris)</div>
+        <div class="chk"><span class="box"></span>Webhooks + HMAC verify</div>
+        <div class="chk"><span class="box"></span>GDPR privacy webhooks</div>
+        <div class="chk"><span class="box"></span>Self-serve onboarding wizard</div>
+        <div class="chk"><span class="box"></span>Redis + background job queue</div>
+      </div>
+      <div class="chkgroup"><h4>WhatsApp core</h4>
+        <div class="chk"><span class="box"></span>Embedded Signup</div>
+        <div class="chk"><span class="box"></span>Send message (Cloud API)</div>
+        <div class="chk"><span class="box"></span>Template manager + library</div>
+        <div class="chk"><span class="box"></span>Receive + delivery/read webhooks</div>
+        <div class="chk"><span class="box"></span>Session (24h) message handling</div>
+        <div class="chk"><span class="box"></span>Number quality monitor + throttle</div>
+      </div>
+      <div class="chkgroup"><h4>Store &amp; commerce</h4>
+        <div class="chk"><span class="box"></span>Add to cart (Ajax)</div>
+        <div class="chk"><span class="box"></span>Add to cart (Storefront GraphQL)</div>
+        <div class="chk"><span class="box"></span>Product &amp; predictive search</div>
+        <div class="chk"><span class="box"></span>Catalog sync to WhatsApp</div>
+        <div class="chk"><span class="box"></span>On-site widget (theme app embed)</div>
+        <div class="chk"><span class="box"></span>Checkout opt-in extension</div>
+        <div class="chk"><span class="box"></span>Loyalty widget</div>
+      </div>
+      <div class="chkgroup"><h4>Automation</h4>
+        <div class="chk"><span class="box"></span>Abandoned cart recovery</div>
+        <div class="chk"><span class="box"></span>Order &amp; shipping updates</div>
+        <div class="chk"><span class="box"></span>COD confirmation</div>
+        <div class="chk"><span class="box"></span>Payment confirmation</div>
+        <div class="chk"><span class="box"></span>Win-back flow</div>
+        <div class="chk"><span class="box"></span>Visual journey builder (branch + wait)</div>
+        <div class="chk"><span class="box"></span>Back-in-stock &amp; price-drop alerts</div>
+        <div class="chk"><span class="box"></span>Review request flow</div>
+      </div>
+      <div class="chkgroup"><h4>AI features</h4>
+        <div class="chk ai"><span class="box"></span>AI chatbot (RAG on store)</div>
+        <div class="chk ai"><span class="box"></span>AI assisted selling</div>
+        <div class="chk ai"><span class="box"></span>AI customer segments</div>
+        <div class="chk ai"><span class="box"></span>AI reply help for agents</div>
+        <div class="chk ai"><span class="box"></span>AI auto-translate</div>
+        <div class="chk ai"><span class="box"></span>AI best-time-to-send</div>
+        <div class="chk ai"><span class="box"></span>AI-first inbox + handover</div>
+      </div>
+      <div class="chkgroup"><h4>Inbox &amp; channels</h4>
+        <div class="chk"><span class="box"></span>Omnichannel inbox</div>
+        <div class="chk"><span class="box"></span>Broadcast + scheduler</div>
+        <div class="chk"><span class="box"></span>Instagram comment/DM automation</div>
+        <div class="chk"><span class="box"></span>Click-to-WhatsApp capture</div>
+        <div class="chk"><span class="box"></span>Canned replies</div>
+        <div class="chk"><span class="box"></span>Teams, roles, SLA, CSAT</div>
+      </div>
+      <div class="chkgroup"><h4>Dashboard &amp; billing</h4>
+        <div class="chk"><span class="box"></span>Owner dashboard (9 key numbers)</div>
+        <div class="chk"><span class="box"></span>Revenue attribution</div>
+        <div class="chk"><span class="box"></span>Message funnel analytics</div>
+        <div class="chk"><span class="box"></span>Shopify billing + wallet + calculator</div>
+        <div class="chk"><span class="box"></span>Export &amp; scheduled reports</div>
+      </div>
+      <div class="chkgroup"><h4>Billion-dollar bets</h4>
+        <div class="chk bet"><span class="box"></span>AI Growth Autopilot</div>
+        <div class="chk bet"><span class="box"></span>Predictive customer value</div>
+        <div class="chk bet"><span class="box"></span>Full AI Sales Agent</div>
+        <div class="chk bet"><span class="box"></span>Generative campaigns</div>
+        <div class="chk bet"><span class="box"></span>AI voice &amp; image support</div>
+      </div>
+      <div class="chkgroup"><h4>Launch</h4>
+        <div class="chk"><span class="box"></span>Security review (auth, PII, encrypt)</div>
+        <div class="chk"><span class="box"></span>Performance / Web Vitals</div>
+        <div class="chk"><span class="box"></span>Built for Shopify checklist</div>
+        <div class="chk"><span class="box"></span>Full QA + accessibility</div>
+        <div class="chk"><span class="box"></span>3 beta merchants live</div>
+        <div class="chk"><span class="box"></span>App Store submission</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- SUCCESS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>What success looks like at week 8</h2></div>
+    <div class="targets">
+      <div class="target"><div class="n">&lt;15 min</div><div class="l">Self-serve go-live, no setup call</div></div>
+      <div class="target"><div class="n">5</div><div class="l">Billion-dollar AI bets shipped</div></div>
+      <div class="target"><div class="n">100%</div><div class="l">Billed through Shopify, no surprise bills</div></div>
+      <div class="target"><div class="n">BFS</div><div class="l">Built-for-Shopify ready + submitted</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Squadkin Technologies</b> · WhatsApp + AI commerce app · 8-week master build plan<br>
+    Simple words. Real APIs. Big AI bets. Built to beat BusinessOnBot 10x.
+  </div>
+</footer>
+
+</body>
+</html>
